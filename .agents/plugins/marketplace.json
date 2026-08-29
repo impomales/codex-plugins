@@ -1,0 +1,21 @@
+{
+  "name": "impomales-codex-plugins",
+  "interface": {
+    "displayName": "Impomales Codex Plugins"
+  },
+  "plugins": [
+    {
+      "name": "pulse",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/impomales/pulse.git",
+        "sha": "a8acd3f67f0c87e276c8f75e4d34c2833bc1c57d"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

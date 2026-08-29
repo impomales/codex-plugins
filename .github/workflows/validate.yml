@@ -1,0 +1,16 @@
+name: Validate marketplace
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate marketplace metadata
+        run: |
+          jq -e '.name == "impomales-codex-plugins" and .interface.displayName == "Impomales Codex Plugins"' .agents/plugins/marketplace.json
+          jq -e '.plugins[] | select(.name == "pulse") | .source.source == "url" and .source.url == "https://github.com/impomales/pulse.git" and (.source.sha | test("^[0-9a-f]{40}$"))' .agents/plugins/marketplace.json
+          jq -e '.plugins[] | select(.name == "pulse") | .policy.installation == "AVAILABLE" and .policy.authentication == "ON_INSTALL" and .category == "Productivity"' .agents/plugins/marketplace.json
