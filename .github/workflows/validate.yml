@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,5 +15,4 @@ jobs:
       - name: Validate marketplace metadata
         run: |
           jq -e '.name == "impomales-codex-plugins" and .interface.displayName == "Impomales Codex Plugins"' .agents/plugins/marketplace.json
-          jq -e '.plugins[] | select(.name == "pulse") | .source.source == "url" and .source.url == "https://github.com/impomales/pulse.git" and (.source.sha | test("^[0-9a-f]{40}$"))' .agents/plugins/marketplace.json
-          jq -e '.plugins[] | select(.name == "pulse") | .policy.installation == "AVAILABLE" and .policy.authentication == "ON_INSTALL" and .category == "Productivity"' .agents/plugins/marketplace.json
+          jq -e '(.plugins | type == "array") and ([.plugins[] | select(.name == "pulse")] | length == 1) and ([.plugins[] | select(.name == "pulse")][0] as $pulse | $pulse.source.source == "url" and $pulse.source.url == "https://github.com/impomales/pulse.git" and ($pulse.source.sha | type == "string" and test("^[0-9a-f]{40}$")) and $pulse.policy.installation == "AVAILABLE" and $pulse.policy.authentication == "ON_INSTALL" and $pulse.category == "Productivity")' .agents/plugins/marketplace.json
